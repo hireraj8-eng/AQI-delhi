@@ -1,0 +1,324 @@
+{
+  "overall_observed_aqi": {
+    "count": 4217,
+    "mean": 212.17,
+    "median": 199.0,
+    "std": 103.0,
+    "min": 41.0,
+    "max": 497.0
+  },
+  "yearly_summary": {
+    "2015": {
+      "count": 232,
+      "mean": 230.82,
+      "median": 223.0,
+      "min": 53.0,
+      "max": 435.0
+    },
+    "2016": {
+      "count": 354,
+      "mean": 256.37,
+      "median": 258.5,
+      "min": 65.0,
+      "max": 497.0
+    },
+    "2017": {
+      "count": 363,
+      "mean": 227.48,
+      "median": 228.0,
+      "min": 43.0,
+      "max": 486.0
+    },
+    "2018": {
+      "count": 365,
+      "mean": 225.41,
+      "median": 218.0,
+      "min": 52.0,
+      "max": 450.0
+    },
+    "2019": {
+      "count": 365,
+      "mean": 214.62,
+      "median": 201.0,
+      "min": 49.0,
+      "max": 494.0
+    },
+    "2020": {
+      "count": 366,
+      "mean": 185.14,
+      "median": 151.5,
+      "min": 41.0,
+      "max": 477.0
+    },
+    "2021": {
+      "count": 365,
+      "mean": 208.58,
+      "median": 182.0,
+      "min": 46.0,
+      "max": 471.0
+    },
+    "2022": {
+      "count": 365,
+      "mean": 209.19,
+      "median": 215.0,
+      "min": 44.0,
+      "max": 450.0
+    },
+    "2023": {
+      "count": 364,
+      "mean": 203.96,
+      "median": 176.5,
+      "min": 45.0,
+      "max": 468.0
+    },
+    "2024": {
+      "count": 366,
+      "mean": 208.93,
+      "median": 190.0,
+      "min": 52.0,
+      "max": 494.0
+    },
+    "2025": {
+      "count": 364,
+      "mean": 200.47,
+      "median": 180.0,
+      "min": 51.0,
+      "max": 461.0
+    },
+    "2026": {
+      "count": 348,
+      "mean": 181.9,
+      "median": 171.0,
+      "min": 48.0,
+      "max": 440.0
+    }
+  },
+  "calendar_monthly_mean": {
+    "Jan": 317.9,
+    "Feb": 245.64,
+    "Mar": 190.41,
+    "Apr": 204.31,
+    "May": 199.45,
+    "Jun": 167.89,
+    "Jul": 105.84,
+    "Aug": 98.86,
+    "Sep": 118.93,
+    "Oct": 234.06,
+    "Nov": 347.06,
+    "Dec": 329.31
+  },
+  "category_distribution": {
+    "Good": {
+      "count": 15,
+      "pct": 0.36
+    },
+    "Satisfactory": {
+      "count": 701,
+      "pct": 16.62
+    },
+    "Moderate": {
+      "count": 1409,
+      "pct": 33.41
+    },
+    "Poor": {
+      "count": 1129,
+      "pct": 26.77
+    },
+    "Very Poor": {
+      "count": 789,
+      "pct": 18.71
+    },
+    "Severe": {
+      "count": 174,
+      "pct": 4.13
+    }
+  },
+  "seasonal_summary": {
+    "Winter": {
+      "count": 1006,
+      "mean": 299.59,
+      "median": 306.0
+    },
+    "Spring/Pre-Monsoon": {
+      "count": 337,
+      "mean": 190.41,
+      "median": 191.0
+    },
+    "Summer/Pre-Monsoon": {
+      "count": 701,
+      "mean": 201.74,
+      "median": 202.0
+    },
+    "Monsoon": {
+      "count": 1085,
+      "mean": 123.48,
+      "median": 106.0
+    },
+    "Post-Monsoon/Transition": {
+      "count": 360,
+      "mean": 118.93,
+      "median": 110.0
+    },
+    "Post-Monsoon": {
+      "count": 728,
+      "mean": 289.78,
+      "median": 301.0
+    }
+  },
+  "top_worst_days": [
+    {
+      "date": "2016-11-06",
+      "aqi": 497.0,
+      "category": "Severe"
+    },
+    {
+      "date": "2019-11-03",
+      "aqi": 494.0,
+      "category": "Severe"
+    },
+    {
+      "date": "2024-11-18",
+      "aqi": 494.0,
+      "category": "Severe"
+    },
+    {
+      "date": "2017-11-09",
+      "aqi": 486.0,
+      "category": "Severe"
+    },
+    {
+      "date": "2016-11-05",
+      "aqi": 485.0,
+      "category": "Severe"
+    },
+    {
+      "date": "2019-11-01",
+      "aqi": 484.0,
+      "category": "Severe"
+    },
+    {
+      "date": "2017-11-08",
+      "aqi": 478.0,
+      "category": "Severe"
+    },
+    {
+      "date": "2020-11-09",
+      "aqi": 477.0,
+      "category": "Severe"
+    },
+    {
+      "date": "2020-11-10",
+      "aqi": 476.0,
+      "category": "Severe"
+    },
+    {
+      "date": "2021-11-12",
+      "aqi": 471.0,
+      "category": "Severe"
+    }
+  ],
+  "top_best_days": [
+    {
+      "date": "2020-08-31",
+      "aqi": 41.0,
+      "category": "Good"
+    },
+    {
+      "date": "2017-07-30",
+      "aqi": 43.0,
+      "category": "Good"
+    },
+    {
+      "date": "2022-10-10",
+      "aqi": 44.0,
+      "category": "Good"
+    },
+    {
+      "date": "2020-03-28",
+      "aqi": 45.0,
+      "category": "Good"
+    },
+    {
+      "date": "2020-08-24",
+      "aqi": 45.0,
+      "category": "Good"
+    },
+    {
+      "date": "2023-09-10",
+      "aqi": 45.0,
+      "category": "Good"
+    },
+    {
+      "date": "2021-10-18",
+      "aqi": 46.0,
+      "category": "Good"
+    },
+    {
+      "date": "2017-07-31",
+      "aqi": 47.0,
+      "category": "Good"
+    },
+    {
+      "date": "2022-09-16",
+      "aqi": 47.0,
+      "category": "Good"
+    },
+    {
+      "date": "2022-10-09",
+      "aqi": 48.0,
+      "category": "Good"
+    }
+  ],
+  "worst_months": [
+    {
+      "month": "2021-11",
+      "mean_aqi": 376.5
+    },
+    {
+      "month": "2024-11",
+      "mean_aqi": 374.4
+    },
+    {
+      "month": "2016-11",
+      "mean_aqi": 374.07
+    },
+    {
+      "month": "2023-11",
+      "mean_aqi": 372.87
+    },
+    {
+      "month": "2016-01",
+      "mean_aqi": 369.65
+    }
+  ],
+  "best_months": [
+    {
+      "month": "2020-08",
+      "mean_aqi": 63.87
+    },
+    {
+      "month": "2024-08",
+      "mean_aqi": 71.74
+    },
+    {
+      "month": "2025-07",
+      "mean_aqi": 78.35
+    },
+    {
+      "month": "2021-09",
+      "mean_aqi": 78.43
+    },
+    {
+      "month": "2023-07",
+      "mean_aqi": 83.67
+    }
+  ],
+  "aqi_correlations": {
+    "PM2_5_ug_m3": 0.9142,
+    "PM10_ug_m3": 0.923,
+    "O3_Value": 0.0839,
+    "CO_Value": 0.4297,
+    "SO2_Value": 0.416,
+    "NO2_Value": 0.7447
+  }
+}
