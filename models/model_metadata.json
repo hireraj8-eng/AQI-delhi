@@ -1,0 +1,390 @@
+{
+  "split": {
+    "train_days": 3881,
+    "train_start": "2015-05-01",
+    "train_end": "2025-12-14",
+    "test_days": 365,
+    "test_start": "2025-12-15",
+    "test_end": "2026-12-14"
+  },
+  "best_model": "Random Forest",
+  "selection_criterion": "Lowest out-of-sample Test RMSE (tie-broken by MAE) on identical chronological test set",
+  "models": {
+    "ARIMA": {
+      "model_type": "Statistical Time-Series",
+      "order": [
+        2,
+        1,
+        2
+      ],
+      "train_aic": 40364.78,
+      "train_bic": 40396.09,
+      "search_results": [
+        {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "aic": 38799.01,
+          "val_mae": 23.786,
+          "val_rmse": 31.59
+        },
+        {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "aic": 38588.84,
+          "val_mae": 22.836,
+          "val_rmse": 30.921
+        },
+        {
+          "order": [
+            2,
+            0,
+            2
+          ],
+          "aic": 38576.06,
+          "val_mae": 22.664,
+          "val_rmse": 30.883
+        },
+        {
+          "order": [
+            3,
+            0,
+            2
+          ],
+          "aic": 38577.74,
+          "val_mae": 22.635,
+          "val_rmse": 30.868
+        },
+        {
+          "order": [
+            5,
+            0,
+            2
+          ],
+          "aic": 38580.59,
+          "val_mae": 22.735,
+          "val_rmse": 30.891
+        },
+        {
+          "order": [
+            1,
+            1,
+            1
+          ],
+          "aic": 38594.04,
+          "val_mae": 22.284,
+          "val_rmse": 30.727
+        },
+        {
+          "order": [
+            2,
+            1,
+            1
+          ],
+          "aic": 38582.96,
+          "val_mae": 22.214,
+          "val_rmse": 30.719
+        },
+        {
+          "order": [
+            2,
+            1,
+            2
+          ],
+          "aic": 38583.72,
+          "val_mae": 22.133,
+          "val_rmse": 30.682
+        },
+        {
+          "order": [
+            3,
+            1,
+            2
+          ],
+          "aic": 38586.83,
+          "val_mae": 22.2,
+          "val_rmse": 30.698
+        },
+        {
+          "order": [
+            5,
+            1,
+            2
+          ],
+          "aic": 38586.04,
+          "val_mae": 22.179,
+          "val_rmse": 30.824
+        },
+        {
+          "order": [
+            7,
+            1,
+            2
+          ],
+          "aic": 38588.84,
+          "val_mae": 22.183,
+          "val_rmse": 30.818
+        }
+      ],
+      "test_metrics_1step": {
+        "mae": 29.34,
+        "rmse": 39.742,
+        "r2": 0.8057
+      },
+      "rolling_multistep_metrics": {
+        "1": {
+          "mae": 27.31,
+          "rmse": 39.84,
+          "r2": 0.8121
+        },
+        "3": {
+          "mae": 39.541,
+          "rmse": 53.223,
+          "r2": 0.6245
+        },
+        "7": {
+          "mae": 49.244,
+          "rmse": 67.64,
+          "r2": 0.4321
+        }
+      }
+    },
+    "SARIMA": {
+      "model_type": "Statistical Time-Series",
+      "order": [
+        2,
+        1,
+        2
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        1,
+        7
+      ],
+      "train_aic": 40267.83,
+      "train_bic": 40311.66,
+      "search_results": [
+        {
+          "order": [
+            1,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            1,
+            7
+          ],
+          "aic": 38504.58,
+          "val_mae": 22.32,
+          "val_rmse": 30.737
+        },
+        {
+          "order": [
+            2,
+            1,
+            2
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            1,
+            7
+          ],
+          "aic": 38486.7,
+          "val_mae": 22.183,
+          "val_rmse": 30.674
+        },
+        {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            1,
+            7
+          ],
+          "aic": 38514.19,
+          "val_mae": 22.444,
+          "val_rmse": 30.899
+        },
+        {
+          "order": [
+            2,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            1,
+            1,
+            1,
+            7
+          ],
+          "aic": 38458.49,
+          "val_mae": 22.596,
+          "val_rmse": 30.982
+        },
+        {
+          "order": [
+            3,
+            1,
+            2
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            1,
+            7
+          ],
+          "aic": 38489.05,
+          "val_mae": 22.252,
+          "val_rmse": 30.708
+        },
+        {
+          "order": [
+            2,
+            1,
+            2
+          ],
+          "seasonal_order": [
+            2,
+            0,
+            1,
+            7
+          ],
+          "aic": 38427.15,
+          "val_mae": 22.185,
+          "val_rmse": 30.7
+        }
+      ],
+      "test_metrics_1step": {
+        "mae": 29.326,
+        "rmse": 39.692,
+        "r2": 0.8062
+      },
+      "rolling_multistep_metrics": {
+        "1": {
+          "mae": 27.467,
+          "rmse": 39.818,
+          "r2": 0.8123
+        },
+        "3": {
+          "mae": 39.288,
+          "rmse": 52.681,
+          "r2": 0.6321
+        },
+        "7": {
+          "mae": 49.171,
+          "rmse": 67.808,
+          "r2": 0.4292
+        }
+      }
+    },
+    "Random Forest": {
+      "model_type": "Machine Learning",
+      "best_params": {
+        "n_estimators": 400,
+        "max_depth": null,
+        "min_samples_leaf": 4
+      },
+      "feature_columns": [
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "lag_7",
+        "lag_14",
+        "lag_30",
+        "roll_mean_7",
+        "roll_std_7",
+        "roll_mean_30",
+        "roll_std_30",
+        "diff_1_prev",
+        "month",
+        "dayofweek",
+        "is_weekend",
+        "doy_sin",
+        "doy_cos"
+      ],
+      "feature_importances": {
+        "lag_1": 0.8563,
+        "roll_mean_30": 0.0167,
+        "roll_mean_7": 0.015,
+        "doy_cos": 0.0149,
+        "doy_sin": 0.0135,
+        "lag_7": 0.0101,
+        "lag_14": 0.0101,
+        "lag_3": 0.0098,
+        "roll_std_7": 0.0098,
+        "lag_30": 0.0095,
+        "diff_1_prev": 0.0095,
+        "lag_2": 0.0089,
+        "roll_std_30": 0.0087,
+        "dayofweek": 0.0045,
+        "month": 0.0023,
+        "is_weekend": 0.0005
+      },
+      "search_results": [
+        {
+          "n_estimators": 200,
+          "max_depth": 10,
+          "min_samples_leaf": 4,
+          "val_mae": 21.628,
+          "val_rmse": 30.224
+        },
+        {
+          "n_estimators": 300,
+          "max_depth": 12,
+          "min_samples_leaf": 3,
+          "val_mae": 21.563,
+          "val_rmse": 30.104
+        },
+        {
+          "n_estimators": 300,
+          "max_depth": 15,
+          "min_samples_leaf": 2,
+          "val_mae": 21.706,
+          "val_rmse": 30.236
+        },
+        {
+          "n_estimators": 400,
+          "max_depth": null,
+          "min_samples_leaf": 4,
+          "val_mae": 21.708,
+          "val_rmse": 30.05
+        }
+      ],
+      "test_metrics_1step": {
+        "mae": 28.254,
+        "rmse": 39.269,
+        "r2": 0.8103
+      },
+      "rolling_multistep_metrics": {
+        "1": {
+          "mae": 28.594,
+          "rmse": 40.582,
+          "r2": 0.805
+        },
+        "3": {
+          "mae": 39.712,
+          "rmse": 52.575,
+          "r2": 0.6336
+        },
+        "7": {
+          "mae": 50.204,
+          "rmse": 64.992,
+          "r2": 0.4757
+        }
+      }
+    }
+  }
+}
