@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AQI Analytics &amp; ML Forecast Report</title>
+  <style>
+    :root { --bg: #020617; --card: #0f172a; --border: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    .subtitle { color: var(--muted); margin: 0 0 24px; font-size: 0.95rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+    .kpi .sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.1rem; color: #f8fafc; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+    .chart-svg { width: 100%; height: auto; display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    tr.highlight { background: rgba(56, 189, 248, 0.08); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; color: #020617; font-weight: 700; font-size: 0.78rem; }
+    ul.insights { margin: 0; padding-left: 20px; }
+    ul.insights li { margin-bottom: 6px; }
+    .legend { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AQI Data Analysis, Pattern Discovery &amp; ML Forecast</h1>
+    <p class="subtitle">Window: 2026-06-01 00:00 to 2026-09-28 23:00 (2880 observations) &middot; Selected Model: <strong>GradientBoostingRegressor</strong></p>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Historical Mean AQI</div>
+        <div class="value">85.02</div>
+        <div class="sub">Moderate (Peak 164.0)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Forecast Mean / Peak</div>
+        <div class="value">83.8 / 97.4</div>
+        <div class="sub">Next 48 steps (Moderate)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Model Accuracy (Test)</div>
+        <div class="value">RMSE 6.807</div>
+        <div class="sub">R² = 0.91 &middot; Tier Acc 93.35%</div>
+      </div>
+      <div class="kpi">
+        <div class="label">ML Regimes (K-Means)</div>
+        <div class="value">3 Regimes</div>
+        <div class="sub">Silhouette = 0.2574</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Observed History &amp; Future AQI Forecast (with 80% Confidence Band)</h2>
+      
+    <svg viewBox="0 0 860 290" class="chart-svg" role="img" aria-label="Observed and Forecasted AQI">
+      <rect x="52" y="24" width="784" height="228" fill="#0f172a" rx="6"/>
+      <line x1="52" y1="187.6" x2="836" y2="187.6" stroke="#22c55e" stroke-dasharray="4 4" stroke-opacity="0.45" stroke-width="1"/><text x="56" y="183.6" fill="#22c55e" font-size="10" opacity="0.85">Good (50)</text><line x1="52" y1="123.2" x2="836" y2="123.2" stroke="#eab308" stroke-dasharray="4 4" stroke-opacity="0.45" stroke-width="1"/><text x="56" y="119.2" fill="#eab308" font-size="10" opacity="0.85">Moderate (100)</text><line x1="52" y1="58.7" x2="836" y2="58.7" stroke="#ef4444" stroke-dasharray="4 4" stroke-opacity="0.45" stroke-width="1"/><text x="56" y="54.7" fill="#ef4444" font-size="10" opacity="0.85">Unhealthy (150)</text>
+      <line x1="572.8" y1="24" x2="572.8" y2="252" stroke="#38bdf8" stroke-dasharray="3 3" stroke-width="1.2"/>
+      <polygon points="572.8,143.8 578.3,138.6 583.8,136.2 589.3,136.3 594.8,133.7 600.3,131.7 605.7,130.1 611.2,127.0 616.7,121.7 622.2,113.2 627.7,110.9 633.1,109.9 638.6,111.9 644.1,118.0 649.6,126.2 655.1,127.4 660.6,129.2 666.0,129.1 671.5,129.1 677.0,127.3 682.5,126.6 688.0,126.4 693.5,125.3 698.9,125.3 704.4,124.6 709.9,125.9 715.4,126.9 720.9,126.1 726.3,124.2 731.8,122.3 737.3,120.3 742.8,118.1 748.3,112.7 753.8,107.7 759.2,100.2 764.7,99.6 770.2,103.2 775.7,111.9 781.2,117.5 786.7,119.5 792.1,120.7 797.6,121.7 803.1,121.9 808.6,120.3 814.1,119.8 819.6,119.7 825.0,118.0 830.5,117.1 836.0,116.7 836.0,178.6 830.5,178.4 825.0,178.6 819.6,179.7 814.1,179.3 808.6,179.2 803.1,180.1 797.6,179.5 792.1,177.8 786.7,176.0 781.2,173.3 775.7,167.1 770.2,157.7 764.7,153.4 759.2,153.4 753.8,160.3 748.3,164.6 742.8,169.4 737.3,170.8 731.8,172.0 726.3,173.3 720.9,174.4 715.4,174.4 709.9,172.8 704.4,170.7 698.9,170.7 693.5,169.8 688.0,170.1 682.5,169.7 677.0,169.4 671.5,170.3 666.0,169.5 660.6,168.8 655.1,165.9 649.6,164.0 644.1,154.9 638.6,147.6 633.1,144.7 627.7,144.7 622.2,146.0 616.7,153.3 611.2,157.6 605.7,159.4 600.3,159.7 594.8,160.4 589.3,161.7 583.8,160.1 578.3,161.0 572.8,143.8" fill="#38bdf8" fill-opacity="0.18"/>
+      <polyline fill="none" stroke="#94a3b8" stroke-width="2" points="52.0,139.9 57.5,141.2 63.0,142.5 68.4,127.0 73.9,125.7 79.4,101.3 84.9,105.1 90.4,60.0 95.9,54.9 101.3,49.7 106.8,48.4 112.3,52.3 117.8,57.4 123.3,66.5 128.8,87.1 134.2,102.5 139.7,107.7 145.2,106.4 150.7,71.6 156.2,65.2 161.7,72.9 167.1,67.8 172.6,90.9 178.1,92.2 183.6,89.7 189.1,76.8 194.5,72.9 200.0,63.9 205.5,57.4 211.0,61.3 216.5,60.0 222.0,56.2 227.4,57.4 232.9,53.6 238.4,60.0 243.9,61.3 249.4,56.2 254.9,60.0 260.3,67.8 265.8,69.0 271.3,62.6 276.8,67.8 282.3,75.5 287.7,61.3 293.2,56.2 298.7,54.9 304.2,54.9 309.7,52.3 315.2,53.6 320.6,57.4 326.1,63.9 331.6,76.8 337.1,85.8 342.6,102.5 348.1,102.5 353.5,94.8 359.0,98.7 364.5,110.3 370.0,124.4 375.5,102.5 381.0,107.7 386.4,124.4 391.9,127.0 397.4,114.1 402.9,118.0 408.4,146.3 413.8,129.6 419.3,146.3 424.8,148.9 430.3,156.7 435.8,160.5 441.3,159.2 446.7,172.1 452.2,167.0 457.7,156.7 463.2,160.5 468.7,167.0 474.2,161.8 479.6,157.9 485.1,156.7 490.6,154.1 496.1,145.1 501.6,141.2 507.0,154.1 512.5,163.1 518.0,161.8 523.5,167.0 529.0,164.4 534.5,151.5 539.9,150.2 545.4,159.2 550.9,151.5 556.4,151.5 561.9,148.9 567.4,145.1 572.8,143.8"/>
+      <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="572.8,143.8 578.3,149.8 583.8,148.2 589.3,148.9 594.8,147.0 600.3,145.7 605.7,144.7 611.2,142.4 616.7,137.6 622.2,129.6 627.7,127.8 633.1,127.3 638.6,129.7 644.1,136.4 649.6,145.2 655.1,146.6 660.6,148.9 666.0,149.3 671.5,149.7 677.0,148.3 682.5,148.2 688.0,148.2 693.5,147.6 698.9,148.0 704.4,147.6 709.9,149.3 715.4,150.6 720.9,150.2 726.3,148.8 731.8,147.1 737.3,145.6 742.8,143.8 748.3,138.7 753.8,134.0 759.2,126.9 764.7,126.5 770.2,130.5 775.7,139.5 781.2,145.3 786.7,147.8 792.1,149.2 797.6,150.6 803.1,151.0 808.6,149.8 814.1,149.6 819.6,149.7 825.0,148.3 830.5,147.8 836.0,147.6"/>
+      <text x="44" y="256.0" text-anchor="end" fill="#94a3b8" font-size="11">0</text><text x="44" y="199.3" text-anchor="end" fill="#94a3b8" font-size="11">44</text><text x="44" y="142.6" text-anchor="end" fill="#94a3b8" font-size="11">88</text><text x="44" y="84.6" text-anchor="end" fill="#94a3b8" font-size="11">133</text><text x="44" y="27.9" text-anchor="end" fill="#94a3b8" font-size="11">177</text>
+      <text x="52" y="280" fill="#94a3b8" font-size="11">Sep 25 00:00</text>
+      <text x="572.8" y="280" text-anchor="middle" fill="#38bdf8" font-size="11">Forecast Start (Sep 28 23:00)</text>
+      <text x="836" y="280" text-anchor="end" fill="#94a3b8" font-size="11">Sep 30 23:00</text>
+    </svg>
+    
+      <div class="legend">Gray: Recent observed AQI &middot; Blue: GradientBoostingRegressor forecast &middot; Shaded blue: 80% prediction interval</div>
+    </div>
+
+    <div class="card">
+      <h2>Discovered Key Insights</h2>
+      <ul class="insights"><li>Average AQI is 85.02 (Moderate), ranging from 39.0 to 164.0 across 2880 records.</li><li>Diurnal cycle peaks around 09:00 (mean AQI 99.92) and is cleanest around 00:00 (mean AQI 79.18).</li><li>Strongest driver correlated with AQI is &#x27;pm2_5&#x27; (r = +0.997).</li><li>Wind dispersion effect detected: higher wind_speed lowers AQI (r = -0.515).</li><li>Strong persistence and daily cycle: 1-step autocorr = 0.931, 24h autocorr = 0.388.</li><li>K-Means discovered 3 distinct air-quality regimes (silhouette = 0.257); largest regime is &#x27;Elevated Particulate Haze&#x27;.</li></ul>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Diurnal 24-Hour Cycle (Mean vs. 90th Percentile)</h2>
+        
+    <svg viewBox="0 0 420 240" class="chart-svg" role="img" aria-label="Hourly Diurnal AQI Pattern">
+      <rect x="44" y="20" width="360" height="186" fill="#0f172a" rx="6"/>
+      <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3" points="44.0,94.2 59.7,95.4 75.3,97.4 91.0,92.8 106.6,89.4 122.3,79.7 137.9,73.4 153.6,58.0 169.2,47.1 184.9,39.9 200.5,44.6 216.2,50.8 231.8,67.5 247.5,78.3 263.1,79.6 278.8,85.6 294.4,83.1 310.1,92.7 325.7,91.8 341.4,91.6 357.0,89.8 372.7,85.7 388.3,89.0 404.0,91.4"/>
+      <polyline fill="none" stroke="#22c55e" stroke-width="2.5" points="44.0,110.8 59.7,110.7 75.3,110.4 91.0,109.1 106.6,108.1 122.3,105.9 137.9,102.4 153.6,95.5 169.2,88.4 184.9,85.8 200.5,87.7 216.2,92.6 231.8,98.6 247.5,102.6 263.1,105.9 278.8,109.2 294.4,110.1 310.1,109.9 325.7,108.5 341.4,108.2 357.0,107.4 372.7,107.0 388.3,107.7 404.0,107.8"/>
+      <text x="44.0" y="230" text-anchor="middle" fill="#94a3b8" font-size="10">00h</text><text x="137.9" y="230" text-anchor="middle" fill="#94a3b8" font-size="10">06h</text><text x="231.8" y="230" text-anchor="middle" fill="#94a3b8" font-size="10">12h</text><text x="325.7" y="230" text-anchor="middle" fill="#94a3b8" font-size="10">18h</text><text x="404.0" y="230" text-anchor="middle" fill="#94a3b8" font-size="10">23h</text>
+      <text x="38" y="210.0" text-anchor="end" fill="#94a3b8" font-size="10">0</text><text x="38" y="117.4" text-anchor="end" fill="#94a3b8" font-size="10">77</text><text x="38" y="23.6" text-anchor="end" fill="#94a3b8" font-size="10">155</text>
+    </svg>
+    
+        <div class="legend">Green solid: Hourly mean AQI &middot; Amber dashed: 90th percentile AQI</div>
+      </div>
+      <div class="card">
+        <h2>Top ML Forecast Feature Importances</h2>
+        <svg viewBox="0 0 420 232" class="chart-svg"><text x="140" y="27" text-anchor="end" fill="#cbd5e1" font-size="11">pm2_5_lag_1</text><rect x="148" y="16" width="224.0" height="14" rx="3" fill="#38bdf8" opacity="0.88"/><text x="378.0" y="27" fill="#94a3b8" font-size="11">0.872</text><text x="140" y="53" text-anchor="end" fill="#cbd5e1" font-size="11">aqi_lag_1</text><rect x="148" y="42" width="8.4" height="14" rx="3" fill="#38bdf8" opacity="0.88"/><text x="162.4" y="53" fill="#94a3b8" font-size="11">0.033</text><text x="140" y="79" text-anchor="end" fill="#cbd5e1" font-size="11">pm10_lag_1</text><rect x="148" y="68" width="6.9" height="14" rx="3" fill="#38bdf8" opacity="0.88"/><text x="160.9" y="79" fill="#94a3b8" font-size="11">0.027</text><text x="140" y="105" text-anchor="end" fill="#cbd5e1" font-size="11">hour_sin</text><rect x="148" y="94" width="2.6" height="14" rx="3" fill="#38bdf8" opacity="0.88"/><text x="156.6" y="105" fill="#94a3b8" font-size="11">0.010</text><text x="140" y="131" text-anchor="end" fill="#cbd5e1" font-size="11">no2_lag_1</text><rect x="148" y="120" width="2.4" height="14" rx="3" fill="#38bdf8" opacity="0.88"/><text x="156.4" y="131" fill="#94a3b8" font-size="11">0.009</text><text x="140" y="157" text-anchor="end" fill="#cbd5e1" font-size="11">o3_lag_1</text><rect x="148" y="146" width="2.0" height="14" rx="3" fill="#38bdf8" opacity="0.88"/><text x="156.0" y="157" fill="#94a3b8" font-size="11">0.008</text><text x="140" y="183" text-anchor="end" fill="#cbd5e1" font-size="11">stagnation_index_lag_1</text><rect x="148" y="172" width="2.0" height="14" rx="3" fill="#38bdf8" opacity="0.88"/><text x="156.0" y="183" fill="#94a3b8" font-size="11">0.008</text><text x="140" y="209" text-anchor="end" fill="#cbd5e1" font-size="11">co_lag_1</text><rect x="148" y="198" width="2.0" height="14" rx="3" fill="#38bdf8" opacity="0.88"/><text x="156.0" y="209" fill="#94a3b8" font-size="11">0.004</text></svg>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Pollutant &amp; Weather Correlations with AQI (Pearson r)</h2>
+        <svg viewBox="0 0 420 232" class="chart-svg"><text x="140" y="27" text-anchor="end" fill="#cbd5e1" font-size="11">pm2_5</text><rect x="148" y="16" width="224.0" height="14" rx="3" fill="#22c55e" opacity="0.88"/><text x="378.0" y="27" fill="#94a3b8" font-size="11">0.997</text><text x="140" y="53" text-anchor="end" fill="#cbd5e1" font-size="11">pm10</text><rect x="148" y="42" width="211.6" height="14" rx="3" fill="#22c55e" opacity="0.88"/><text x="365.6" y="53" fill="#94a3b8" font-size="11">0.942</text><text x="140" y="79" text-anchor="end" fill="#cbd5e1" font-size="11">co</text><rect x="148" y="68" width="149.2" height="14" rx="3" fill="#22c55e" opacity="0.88"/><text x="303.2" y="79" fill="#94a3b8" font-size="11">0.664</text><text x="140" y="105" text-anchor="end" fill="#cbd5e1" font-size="11">so2</text><rect x="148" y="94" width="133.0" height="14" rx="3" fill="#22c55e" opacity="0.88"/><text x="287.0" y="105" fill="#94a3b8" font-size="11">0.592</text><text x="140" y="131" text-anchor="end" fill="#cbd5e1" font-size="11">no2</text><rect x="148" y="120" width="128.8" height="14" rx="3" fill="#22c55e" opacity="0.88"/><text x="282.8" y="131" fill="#94a3b8" font-size="11">0.573</text><text x="140" y="157" text-anchor="end" fill="#cbd5e1" font-size="11">wind_speed</text><rect x="148" y="146" width="115.7" height="14" rx="3" fill="#f43f5e" opacity="0.88"/><text x="269.7" y="157" fill="#94a3b8" font-size="11">-0.515</text><text x="140" y="183" text-anchor="end" fill="#cbd5e1" font-size="11">humidity</text><rect x="148" y="172" width="36.3" height="14" rx="3" fill="#22c55e" opacity="0.88"/><text x="190.3" y="183" fill="#94a3b8" font-size="11">0.161</text><text x="140" y="209" text-anchor="end" fill="#cbd5e1" font-size="11">temperature</text><rect x="148" y="198" width="33.3" height="14" rx="3" fill="#f43f5e" opacity="0.88"/><text x="187.3" y="209" fill="#94a3b8" font-size="11">-0.148</text></svg>
+        <div class="legend">Green: positive correlation with AQI &middot; Red: inverse correlation (dispersion)</div>
+      </div>
+      <div class="card">
+        <h2>Model Benchmark (Chronological Test Split)</h2>
+        <table>
+          <thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>R²</th><th>MAPE</th><th>Tier Acc</th></tr></thead>
+          <tbody><tr class=""><td>PersistenceBaseline</td><td>5.834</td><td>7.764</td><td>0.883</td><td>6.46%</td><td>92.29%</td></tr><tr class=""><td>RidgeRegressor</td><td>5.457</td><td>7.061</td><td>0.9032</td><td>6.05%</td><td>93.17%</td></tr><tr class="highlight"><td>GradientBoostingRegressor ★</td><td>5.267</td><td>6.807</td><td>0.91</td><td>5.9%</td><td>93.35%</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Unsupervised K-Means Air-Quality Regimes</h2>
+      <table>
+        <thead><tr><th>Regime</th><th>Share</th><th>Mean AQI</th><th>PM2.5</th><th>NO2</th><th>O3</th><th>Wind</th></tr></thead>
+        <tbody><tr><td>Afternoon Photochemical / O3</td><td>34.86% (1004)</td><td><span class='badge' style='background:#eab308'>77.3</span></td><td>23.24</td><td>27.48</td><td>43.65</td><td>4.2</td></tr><tr><td>Elevated Particulate Haze</td><td>46.15% (1329)</td><td><span class='badge' style='background:#eab308'>77.78</span></td><td>23.52</td><td>29.23</td><td>16.15</td><td>3.39</td></tr><tr><td>Stagnant Severe Episode</td><td>18.99% (547)</td><td><span class='badge' style='background:#f97316'>116.79</span></td><td>42.05</td><td>51.81</td><td>24.7</td><td>1.46</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Detected Anomaly / Spike Episodes</h2>
+        <table>
+          <thead><tr><th>Start</th><th>Duration</th><th>Peak AQI</th><th>Category</th><th>Wind</th></tr></thead>
+          <tbody><tr><td>2026-07-25 04:00</td><td>10 steps</td><td><span class='badge' style='background:#ef4444'>164.0</span></td><td>Unhealthy</td><td>0.47</td></tr><tr><td>2026-09-25 07:00</td><td>6 steps</td><td><span class='badge' style='background:#ef4444'>158.0</span></td><td>Unhealthy</td><td>0.5</td></tr><tr><td>2026-09-21 07:00</td><td>5 steps</td><td><span class='badge' style='background:#ef4444'>155.0</span></td><td>Unhealthy</td><td>0.5</td></tr><tr><td>2026-06-05 09:00</td><td>3 steps</td><td><span class='badge' style='background:#ef4444'>152.0</span></td><td>Unhealthy</td><td>1.08</td></tr><tr><td>2026-06-30 07:00</td><td>5 steps</td><td><span class='badge' style='background:#ef4444'>152.0</span></td><td>Unhealthy</td><td>0.3</td></tr><tr><td>2026-06-06 20:00</td><td>2 steps</td><td><span class='badge' style='background:#ef4444'>151.0</span></td><td>Unhealthy</td><td>0.3</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Upcoming Forecast (First 24 Steps)</h2>
+        <table>
+          <thead><tr><th>Step</th><th>Timestamp</th><th>AQI</th><th>80% Band</th><th>Category</th></tr></thead>
+          <tbody><tr><td>+1</td><td>2026-09-29 00:00</td><td><strong>79.3</strong></td><td>70.6 – 88.0</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+2</td><td>2026-09-29 01:00</td><td><strong>80.6</strong></td><td>71.3 – 89.9</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+3</td><td>2026-09-29 02:00</td><td><strong>80.0</strong></td><td>70.1 – 89.8</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+4</td><td>2026-09-29 03:00</td><td><strong>81.5</strong></td><td>71.1 – 91.8</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+5</td><td>2026-09-29 04:00</td><td><strong>82.5</strong></td><td>71.6 – 93.4</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+6</td><td>2026-09-29 05:00</td><td><strong>83.3</strong></td><td>71.9 – 94.6</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+7</td><td>2026-09-29 06:00</td><td><strong>85.1</strong></td><td>73.3 – 97.0</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+8</td><td>2026-09-29 07:00</td><td><strong>88.8</strong></td><td>76.6 – 101.1</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+9</td><td>2026-09-29 08:00</td><td><strong>95.0</strong></td><td>82.3 – 107.7</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+10</td><td>2026-09-29 09:00</td><td><strong>96.4</strong></td><td>83.3 – 109.5</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+11</td><td>2026-09-29 10:00</td><td><strong>96.8</strong></td><td>83.3 – 110.3</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+12</td><td>2026-09-29 11:00</td><td><strong>94.9</strong></td><td>81.0 – 108.7</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+13</td><td>2026-09-29 12:00</td><td><strong>89.7</strong></td><td>75.4 – 104.0</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+14</td><td>2026-09-29 13:00</td><td><strong>82.9</strong></td><td>68.3 – 97.6</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+15</td><td>2026-09-29 14:00</td><td><strong>81.8</strong></td><td>66.8 – 96.7</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+16</td><td>2026-09-29 15:00</td><td><strong>80.0</strong></td><td>64.6 – 95.3</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+17</td><td>2026-09-29 16:00</td><td><strong>79.7</strong></td><td>64.0 – 95.4</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+18</td><td>2026-09-29 17:00</td><td><strong>79.4</strong></td><td>63.4 – 95.4</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+19</td><td>2026-09-29 18:00</td><td><strong>80.5</strong></td><td>64.1 – 96.8</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+20</td><td>2026-09-29 19:00</td><td><strong>80.6</strong></td><td>63.9 – 97.3</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+21</td><td>2026-09-29 20:00</td><td><strong>80.6</strong></td><td>63.6 – 97.5</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+22</td><td>2026-09-29 21:00</td><td><strong>81.0</strong></td><td>63.8 – 98.3</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+23</td><td>2026-09-29 22:00</td><td><strong>80.7</strong></td><td>63.1 – 98.3</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr><tr><td>+24</td><td>2026-09-29 23:00</td><td><strong>81.0</strong></td><td>63.1 – 98.9</td><td><span class='badge' style='background:#eab308'>Moderate</span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

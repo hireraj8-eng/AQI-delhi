@@ -1,0 +1,544 @@
+{
+  "summary": {
+    "rows": 2880,
+    "start": "2026-06-01T00:00:00",
+    "end": "2026-09-28T23:00:00",
+    "mean_aqi": 85.02,
+    "median_aqi": 80.0,
+    "std_aqi": 19.66,
+    "min_aqi": 39.0,
+    "max_aqi": 164.0,
+    "p90_aqi": 114.1,
+    "trend_per_30d": 0.38,
+    "category_distribution": {
+      "Moderate": {
+        "count": 2433,
+        "pct": 84.48
+      },
+      "Unhealthy for Sensitive Groups": {
+        "count": 405,
+        "pct": 14.06
+      },
+      "Unhealthy": {
+        "count": 38,
+        "pct": 1.32
+      },
+      "Good": {
+        "count": 4,
+        "pct": 0.14
+      }
+    }
+  },
+  "temporal_patterns": {
+    "hourly_profile": [
+      {
+        "hour": 0,
+        "mean_aqi": 79.18,
+        "median_aqi": 76.0,
+        "p90_aqi": 93.0
+      },
+      {
+        "hour": 1,
+        "mean_aqi": 79.24,
+        "median_aqi": 77.0,
+        "p90_aqi": 92.0
+      },
+      {
+        "hour": 2,
+        "mean_aqi": 79.5,
+        "median_aqi": 76.0,
+        "p90_aqi": 90.3
+      },
+      {
+        "hour": 3,
+        "mean_aqi": 80.58,
+        "median_aqi": 77.0,
+        "p90_aqi": 94.1
+      },
+      {
+        "hour": 4,
+        "mean_aqi": 81.37,
+        "median_aqi": 79.5,
+        "p90_aqi": 97.0
+      },
+      {
+        "hour": 5,
+        "mean_aqi": 83.25,
+        "median_aqi": 79.0,
+        "p90_aqi": 105.0
+      },
+      {
+        "hour": 6,
+        "mean_aqi": 86.17,
+        "median_aqi": 83.0,
+        "p90_aqi": 110.3
+      },
+      {
+        "hour": 7,
+        "mean_aqi": 91.87,
+        "median_aqi": 84.0,
+        "p90_aqi": 123.1
+      },
+      {
+        "hour": 8,
+        "mean_aqi": 97.79,
+        "median_aqi": 90.0,
+        "p90_aqi": 132.1
+      },
+      {
+        "hour": 9,
+        "mean_aqi": 99.92,
+        "median_aqi": 91.0,
+        "p90_aqi": 138.1
+      },
+      {
+        "hour": 10,
+        "mean_aqi": 98.4,
+        "median_aqi": 91.5,
+        "p90_aqi": 134.2
+      },
+      {
+        "hour": 11,
+        "mean_aqi": 94.28,
+        "median_aqi": 88.5,
+        "p90_aqi": 129.1
+      },
+      {
+        "hour": 12,
+        "mean_aqi": 89.34,
+        "median_aqi": 83.0,
+        "p90_aqi": 115.2
+      },
+      {
+        "hour": 13,
+        "mean_aqi": 85.96,
+        "median_aqi": 80.5,
+        "p90_aqi": 106.2
+      },
+      {
+        "hour": 14,
+        "mean_aqi": 83.27,
+        "median_aqi": 79.5,
+        "p90_aqi": 105.1
+      },
+      {
+        "hour": 15,
+        "mean_aqi": 80.53,
+        "median_aqi": 76.0,
+        "p90_aqi": 100.1
+      },
+      {
+        "hour": 16,
+        "mean_aqi": 79.71,
+        "median_aqi": 77.0,
+        "p90_aqi": 102.2
+      },
+      {
+        "hour": 17,
+        "mean_aqi": 79.9,
+        "median_aqi": 77.0,
+        "p90_aqi": 94.2
+      },
+      {
+        "hour": 18,
+        "mean_aqi": 81.08,
+        "median_aqi": 78.5,
+        "p90_aqi": 95.0
+      },
+      {
+        "hour": 19,
+        "mean_aqi": 81.34,
+        "median_aqi": 78.0,
+        "p90_aqi": 95.1
+      },
+      {
+        "hour": 20,
+        "mean_aqi": 82.01,
+        "median_aqi": 78.0,
+        "p90_aqi": 96.6
+      },
+      {
+        "hour": 21,
+        "mean_aqi": 82.35,
+        "median_aqi": 78.0,
+        "p90_aqi": 100.0
+      },
+      {
+        "hour": 22,
+        "mean_aqi": 81.75,
+        "median_aqi": 78.0,
+        "p90_aqi": 97.3
+      },
+      {
+        "hour": 23,
+        "mean_aqi": 81.69,
+        "median_aqi": 79.0,
+        "p90_aqi": 95.3
+      }
+    ],
+    "peak_hour": {
+      "hour": 9,
+      "mean_aqi": 99.92,
+      "median_aqi": 91.0,
+      "p90_aqi": 138.1
+    },
+    "cleanest_hour": {
+      "hour": 0,
+      "mean_aqi": 79.18,
+      "median_aqi": 76.0,
+      "p90_aqi": 93.0
+    },
+    "day_of_week_profile": [
+      {
+        "day": "Monday",
+        "mean_aqi": 87.75
+      },
+      {
+        "day": "Tuesday",
+        "mean_aqi": 88.48
+      },
+      {
+        "day": "Wednesday",
+        "mean_aqi": 85.02
+      },
+      {
+        "day": "Thursday",
+        "mean_aqi": 80.34
+      },
+      {
+        "day": "Friday",
+        "mean_aqi": 84.8
+      },
+      {
+        "day": "Saturday",
+        "mean_aqi": 87.4
+      },
+      {
+        "day": "Sunday",
+        "mean_aqi": 81.2
+      }
+    ],
+    "weekday_mean_aqi": 85.31,
+    "weekend_mean_aqi": 84.3,
+    "monthly_profile": [
+      {
+        "month": "2026-06",
+        "mean_aqi": 88.65
+      },
+      {
+        "month": "2026-07",
+        "mean_aqi": 82.37
+      },
+      {
+        "month": "2026-08",
+        "mean_aqi": 79.47
+      },
+      {
+        "month": "2026-09",
+        "mean_aqi": 90.21
+      }
+    ]
+  },
+  "correlations": [
+    {
+      "feature": "pm2_5",
+      "pearson_r": 0.9967
+    },
+    {
+      "feature": "pm10",
+      "pearson_r": 0.9416
+    },
+    {
+      "feature": "co",
+      "pearson_r": 0.6637
+    },
+    {
+      "feature": "so2",
+      "pearson_r": 0.5916
+    },
+    {
+      "feature": "no2",
+      "pearson_r": 0.5729
+    },
+    {
+      "feature": "wind_speed",
+      "pearson_r": -0.515
+    },
+    {
+      "feature": "humidity",
+      "pearson_r": 0.1613
+    },
+    {
+      "feature": "temperature",
+      "pearson_r": -0.1483
+    },
+    {
+      "feature": "o3",
+      "pearson_r": -0.0241
+    }
+  ],
+  "autocorrelation": {
+    "lag_1": 0.9311,
+    "lag_3": 0.7713,
+    "lag_6": 0.5662,
+    "lag_12": 0.4245,
+    "lag_24": 0.3875,
+    "lag_48": 0.1467
+  },
+  "clustering": {
+    "n_clusters": 3,
+    "silhouette_score": 0.2574,
+    "features_used": [
+      "aqi",
+      "pm2_5",
+      "pm10",
+      "no2",
+      "so2",
+      "co",
+      "o3",
+      "temperature",
+      "humidity",
+      "wind_speed"
+    ],
+    "regimes": [
+      {
+        "cluster_id": 0,
+        "label": "Afternoon Photochemical / O3",
+        "count": 1004,
+        "share_pct": 34.86,
+        "mean_aqi": 77.3,
+        "centroid": {
+          "aqi": 77.3,
+          "pm2_5": 23.24,
+          "pm10": 46.9,
+          "no2": 27.48,
+          "so2": 11.88,
+          "co": 1.0,
+          "o3": 43.65,
+          "temperature": 32.01,
+          "humidity": 51.23,
+          "wind_speed": 4.2
+        }
+      },
+      {
+        "cluster_id": 1,
+        "label": "Elevated Particulate Haze",
+        "count": 1329,
+        "share_pct": 46.15,
+        "mean_aqi": 77.78,
+        "centroid": {
+          "aqi": 77.78,
+          "pm2_5": 23.52,
+          "pm10": 46.26,
+          "no2": 29.23,
+          "so2": 11.99,
+          "co": 1.04,
+          "o3": 16.15,
+          "temperature": 23.64,
+          "humidity": 65.67,
+          "wind_speed": 3.39
+        }
+      },
+      {
+        "cluster_id": 2,
+        "label": "Stagnant Severe Episode",
+        "count": 547,
+        "share_pct": 18.99,
+        "mean_aqi": 116.79,
+        "centroid": {
+          "aqi": 116.79,
+          "pm2_5": 42.05,
+          "pm10": 78.73,
+          "no2": 51.81,
+          "so2": 14.75,
+          "co": 1.65,
+          "o3": 24.7,
+          "temperature": 25.21,
+          "humidity": 63.55,
+          "wind_speed": 1.46
+        }
+      }
+    ]
+  },
+  "pca": {
+    "cumulative_variance_pct": 84.01,
+    "components": [
+      {
+        "component": "PC1",
+        "explained_variance_pct": 49.66,
+        "top_loadings": [
+          {
+            "feature": "pm2_5",
+            "loading": 0.4097
+          },
+          {
+            "feature": "aqi",
+            "loading": 0.4083
+          },
+          {
+            "feature": "pm10",
+            "loading": 0.3896
+          },
+          {
+            "feature": "co",
+            "loading": 0.3858
+          }
+        ]
+      },
+      {
+        "component": "PC2",
+        "explained_variance_pct": 23.4,
+        "top_loadings": [
+          {
+            "feature": "temperature",
+            "loading": -0.5837
+          },
+          {
+            "feature": "humidity",
+            "loading": 0.5482
+          },
+          {
+            "feature": "o3",
+            "loading": -0.5284
+          },
+          {
+            "feature": "pm10",
+            "loading": -0.1539
+          }
+        ]
+      },
+      {
+        "component": "PC3",
+        "explained_variance_pct": 10.96,
+        "top_loadings": [
+          {
+            "feature": "no2",
+            "loading": 0.5093
+          },
+          {
+            "feature": "co",
+            "loading": 0.4152
+          },
+          {
+            "feature": "wind_speed",
+            "loading": -0.4037
+          },
+          {
+            "feature": "so2",
+            "loading": -0.3576
+          }
+        ]
+      }
+    ]
+  },
+  "episodes": [
+    {
+      "start": "2026-07-25T04:00:00",
+      "end": "2026-07-25T13:00:00",
+      "duration_points": 10,
+      "peak_aqi": 164.0,
+      "mean_aqi": 149.6,
+      "category": "Unhealthy",
+      "mean_wind_speed": 0.47,
+      "peak_pm2_5": 73.4
+    },
+    {
+      "start": "2026-09-25T07:00:00",
+      "end": "2026-09-25T12:00:00",
+      "duration_points": 6,
+      "peak_aqi": 158.0,
+      "mean_aqi": 153.8,
+      "category": "Unhealthy",
+      "mean_wind_speed": 0.5,
+      "peak_pm2_5": 65.0
+    },
+    {
+      "start": "2026-09-21T07:00:00",
+      "end": "2026-09-21T11:00:00",
+      "duration_points": 5,
+      "peak_aqi": 155.0,
+      "mean_aqi": 144.6,
+      "category": "Unhealthy",
+      "mean_wind_speed": 0.5,
+      "peak_pm2_5": 61.2
+    },
+    {
+      "start": "2026-06-05T09:00:00",
+      "end": "2026-06-05T11:00:00",
+      "duration_points": 3,
+      "peak_aqi": 152.0,
+      "mean_aqi": 143.3,
+      "category": "Unhealthy",
+      "mean_wind_speed": 1.08,
+      "peak_pm2_5": 57.3
+    },
+    {
+      "start": "2026-06-30T07:00:00",
+      "end": "2026-06-30T11:00:00",
+      "duration_points": 5,
+      "peak_aqi": 152.0,
+      "mean_aqi": 146.0,
+      "category": "Unhealthy",
+      "mean_wind_speed": 0.3,
+      "peak_pm2_5": 57.2
+    },
+    {
+      "start": "2026-06-06T20:00:00",
+      "end": "2026-06-06T21:00:00",
+      "duration_points": 2,
+      "peak_aqi": 151.0,
+      "mean_aqi": 150.0,
+      "category": "Unhealthy",
+      "mean_wind_speed": 0.3,
+      "peak_pm2_5": 56.2
+    },
+    {
+      "start": "2026-07-21T08:00:00",
+      "end": "2026-07-21T11:00:00",
+      "duration_points": 4,
+      "peak_aqi": 148.0,
+      "mean_aqi": 131.8,
+      "category": "Unhealthy for Sensitive Groups",
+      "mean_wind_speed": 0.39,
+      "peak_pm2_5": 54.8
+    },
+    {
+      "start": "2026-07-03T08:00:00",
+      "end": "2026-07-03T09:00:00",
+      "duration_points": 2,
+      "peak_aqi": 145.0,
+      "mean_aqi": 140.0,
+      "category": "Unhealthy for Sensitive Groups",
+      "mean_wind_speed": 0.64,
+      "peak_pm2_5": 53.5
+    },
+    {
+      "start": "2026-08-14T17:00:00",
+      "end": "2026-08-14T20:00:00",
+      "duration_points": 4,
+      "peak_aqi": 144.0,
+      "mean_aqi": 135.5,
+      "category": "Unhealthy for Sensitive Groups",
+      "mean_wind_speed": 3.76,
+      "peak_pm2_5": 52.8
+    },
+    {
+      "start": "2026-09-23T10:00:00",
+      "end": "2026-09-23T10:00:00",
+      "duration_points": 1,
+      "peak_aqi": 144.0,
+      "mean_aqi": 144.0,
+      "category": "Unhealthy for Sensitive Groups",
+      "mean_wind_speed": 0.79,
+      "peak_pm2_5": 53.1
+    }
+  ],
+  "insights": [
+    "Average AQI is 85.02 (Moderate), ranging from 39.0 to 164.0 across 2880 records.",
+    "Diurnal cycle peaks around 09:00 (mean AQI 99.92) and is cleanest around 00:00 (mean AQI 79.18).",
+    "Strongest driver correlated with AQI is 'pm2_5' (r = +0.997).",
+    "Wind dispersion effect detected: higher wind_speed lowers AQI (r = -0.515).",
+    "Strong persistence and daily cycle: 1-step autocorr = 0.931, 24h autocorr = 0.388.",
+    "K-Means discovered 3 distinct air-quality regimes (silhouette = 0.257); largest regime is 'Elevated Particulate Haze'."
+  ]
+}
